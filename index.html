@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taiwan Gallery | 臺灣畫廊</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="taiwan-bg"></div>
+
+  <div class="content-wrapper">
+    <div class="container mb-5">
+      <div class="row">
+        <div class="col">
+          <div class="h1 text-center p-5 gallery-header">
+            <div class="gallery-title">Taiwan Explorer</div>
+            <div class="gallery-subtitle">臺灣畫廊</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col">
+          <div class="display-5 section-title">Popular Destinations</div>
+        </div>
+      </div>
+
+      <div class="row" id="container-row"></div>
+    </div>
+
+    <footer class="footer mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col text-center">
+            <h4>Explore the Beauty of Taiwan</h4>
+            <p class="mb-0">Discover amazing destinations and create unforgettable memories</p>
+            <div class="mt-3">
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    var tourist = [
+      {
+        "place": "Taipei 101 (Taipei)",
+        "description": `Taipei 101 is a landmark skyscraper in Taipei, formerly the world's tallest building. 
+                Visitors enjoy panoramic city views from its observatory, shop in its luxury mall, and admire its 
+                unique bamboo-inspired architecture and massive tuned mass damper that stabilizes the tower.`,
+        "picture": "Taipei_101.jpg"
+      },
+      {
+        "place": "Taroko Gorge (Hualien)",
+        "description": `Taroko Gorge is a spectacular marble canyon in Hualien County, featuring towering cliffs, 
+                rushing rivers, and scenic hiking trails. Visitors explore the Swallow Grotto, Eternal Spring Shrine, 
+                and other natural wonders in this breathtaking national park.`,
+        "picture": "Taroko_Gorge.jpg"
+      },
+      {
+        "place": "Sun Moon Lake (Nantou)",
+        "description": `Sun Moon Lake is Taiwan's largest body of water, surrounded by lush mountains and dotted 
+                with temples and pagodas. Visitors enjoy boat rides, cycling around the lake, visiting Wenwu Temple, 
+                and experiencing indigenous Thao culture.`,
+        "picture": "Sun_Moon_Lake.jpg"
+      },
+      {
+        "place": "Alishan (Chiayi)",
+        "description": `Alishan is a mountain resort area famous for its sunrise views, ancient cypress forests, 
+                and scenic railway. Visitors ride the forest railway, walk among thousand-year-old trees, and watch the 
+                spectacular sunrise over a sea of clouds.`,
+        "picture": "Alishan.jpg"
+      },
+      {
+        "place": "Jiufen (New Taipei)",
+        "description": `Jiufen is a mountain town with narrow alleyways, tea houses, and stunning coastal views. 
+                Inspired by Studio Ghibli's Spirited Away, visitors explore its old streets, sample local snacks, and 
+                enjoy traditional tea ceremonies.`,
+        "picture": "Jiufen.jpg"
+      },
+      {
+        "place": "Tainan Confucius Temple",
+        "description": `The Tainan Confucius Temple is Taiwan's first Confucian temple, built in 1665 during 
+                the Ming Dynasty. This historic site features traditional Chinese architecture, tranquil courtyards, 
+                and serves as an important cultural and educational center.`,
+        "picture": "Tainan_Confucius_Temple.jpg"
+      },
+      {
+        "place": "Yehliu Geopark (New Taipei)",
+        "description": `Yehliu Geopark features unique rock formations shaped by sea erosion, including the 
+                famous Queen's Head rock. Visitors walk among these fascinating geological formations along the 
+                cape while enjoying coastal views of the Pacific Ocean.`,
+        "picture": "Yehliu_Geopark.jpg"
+      },
+      {
+        "place": "Fo Guang Shan Monastery (Kaohsiung)",
+        "description": `Fo Guang Shan is one of Taiwan's largest Buddhist monasteries, featuring impressive 
+                architecture, giant Buddha statues, and beautiful gardens. Visitors learn about Buddhism, meditate 
+                in peaceful surroundings, and admire the main shrine's grandeur.`,
+        "picture": "Fo_Guang_Shan.jpg"
+      },
+      {
+        "place": "Lantern Festival (Pingxi)",
+        "description": `The Pingxi Sky Lantern Festival is a magical event where thousands of paper lanterns 
+                are released into the night sky. Visitors write wishes on lanterns before sending them airborne, 
+                creating a breathtaking spectacle against the mountain backdrop.`,
+        "picture": "Pingxi_Lantern_Festival.jpg"
+      },
+      {
+        "place": "Kenting National Park (Pingtung)",
+        "description": `Kenting National Park is Taiwan's oldest national park, known for its tropical climate, 
+            beautiful beaches, and coral reefs. Visitors enjoy water activities, explore the national museum, 
+            and experience vibrant night markets in this popular vacation destination.`,
+        "picture": "Kenting_National_Park.jpg"
+      }
+    ];
+
+    var containerRow = document.getElementById("container-row");
+
+    function generateCards() {
+      containerRow.innerHTML = '';
+
+      tourist.forEach(item => {
+        containerRow.innerHTML += `
+          <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card">
+              <div class="card-img-container">
+                <img src="images/${item.picture}" class="card-img-top" alt="${item.place}">
+                <div class="card-overlay">
+                  <button class="view-btn">View Details</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-map-marker-alt"></i> ${item.place}</h5>
+                <div class="description-container">
+                  <p class="card-text">${item.description}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    generateCards();
+
+  </script>
+</body>
+</html>
